@@ -101,6 +101,16 @@ void BluetoothTest_Poll(void)
         uint8_t value = rx_queue[rx_tail];
         rx_tail = (uint16_t)((rx_tail + 1U) % RX_QUEUE_SIZE);
 
+        /* Apply commands immediately, without waiting for a line ending. */
+        if (value == '1')
+        {
+            HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, GPIO_PIN_SET);
+        }
+        else if (value == '0')
+        {
+            HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, GPIO_PIN_RESET);
+        }
+
         if ((value == '\r') || (value == '\n'))
         {
             Reply();

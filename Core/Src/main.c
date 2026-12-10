@@ -76,9 +76,9 @@ int main(void)
   HAL_Init();
 
   /* USER CODE BEGIN Init */
-  /* Drive PA8 high as an early firmware execution indicator. */
+  /* Start PA8 low; Bluetooth commands 1/0 set its output level. */
   __HAL_RCC_GPIOA_CLK_ENABLE();
-  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, GPIO_PIN_RESET);
 
   GPIO_InitTypeDef pa8_init = {0};
   pa8_init.Pin = GPIO_PIN_8;
