@@ -76,6 +76,16 @@ int main(void)
   HAL_Init();
 
   /* USER CODE BEGIN Init */
+  /* Drive PA8 high as an early firmware execution indicator. */
+  __HAL_RCC_GPIOA_CLK_ENABLE();
+  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, GPIO_PIN_SET);
+
+  GPIO_InitTypeDef pa8_init = {0};
+  pa8_init.Pin = GPIO_PIN_8;
+  pa8_init.Mode = GPIO_MODE_OUTPUT_PP;
+  pa8_init.Pull = GPIO_NOPULL;
+  pa8_init.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(GPIOA, &pa8_init);
 
   /* USER CODE END Init */
 

@@ -13,3 +13,5 @@ st-flash --reset write build/Debug/Bluetooth-UART-Test.bin 0x08000000
 ```
 
 链接脚本使用 32KB Flash、10KB RAM，初始栈顶为 `0x20002800`。修改链接脚本后会自动重新链接。
+
+PA8 配置为推挽输出，初始化后拉高，用于检查程序运行。
