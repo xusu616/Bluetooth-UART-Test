@@ -11,3 +11,5 @@ cmake --preset Debug
 cmake --build --preset Debug
 st-flash --reset write build/Debug/Bluetooth-UART-Test.bin 0x08000000
 ```
+
+链接脚本使用 32KB Flash、10KB RAM，初始栈顶为 `0x20002800`。修改链接脚本后会自动重新链接。
