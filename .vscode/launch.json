@@ -8,10 +8,12 @@
             "cwd": "${workspaceFolder}",
             "executable": "${workspaceFolder}/build/Debug/Bluetooth-UART-Test.elf",
             "servertype": "stutil",
+            "serverpath": "/usr/bin/st-util",
             "interface": "swd",
             "device": "STM32F103C8",
             "armToolchainPath": "/usr/bin",
             "gdbPath": "/usr/bin/gdb",
+            "showDevDebugOutput": "raw",
             "runToEntryPoint": "main",
             "preLaunchTask": "Build (Debug)"
         }
